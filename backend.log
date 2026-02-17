@@ -1,0 +1,33 @@
+INFO:     Started server process [6423]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55516 - "GET /api/v2/session/check HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55516 - "GET /api/v2/session/check HTTP/1.1" 200 OK
+Loading dataset: 45 applications
+✓ Loaded scores from cache
+✓ Dataset scored
+[LOCATION] Starting extraction for 45 rows
+[LOCATION] Found field: 'If yes, where (city/country) and what kind of event could yo...'
+[LOCATION] Non-empty responses: 24
+[LOCATION] ✓ Extracted locations: 21/45 applications
+[LOCATION]   - Kenya
+[LOCATION]   - India
+[LOCATION]   - Viet Nam
+DEBUG: Response content blocks: 2
+DEBUG: Block type: thinking
+DEBUG: Block type: tool_use
+DEBUG: Executing tool: get_dataset_statistics with input: {}
+DEBUG: Tool result: {'total_count': 45, 'current_count': 45, 'score_distributions': [{'criterion_id': 'event_hosting', 'mean': 0.4577777777777778, 'median': 0.3, 'min': 0.0, 'max': 1.0, 'percentile_thresholds': {'p90': 1.0, 'p80': 1.0, 'p50': 0.3}}, {'criterion_id': 'leadership', 'mean': 0.24666666666666665, 'median': 0.2, 'min': 0.0, 'max': 0.9, 'percentile_thresholds': {'p90': 0.68, 'p80': 0.41000000000000014, 'p50': 0.2}}, {'criterion_id': 'activities', 'mean': 0.34888888888888886, 'median': 0.15, 'min': 0.0, 'max': 0.95, 'percentile_thresholds': {'p90': 0.93, 'p80': 0.85, 'p50': 0.15}}, {'criterion_id': 'response_quality', 'mean': 0.8147555555555558, 'median': 0.8933333333333333, 'min': 0.376, 'max': 1.0, 'percentile_thresholds': {'p90': 1.0, 'p80': 0.9833333333333334, 'p50': 0.8933333333333333}}], 'sample_applications': [{'id': '4a84f4f151', 'display_name': 'muhammadrabiuidris1211@gmail.com', 'total_score': 0.9375, 'key_fields': {'email': 'muhammadrabiuidris1211@gmail.com', 'discord': "'@ox_cama"}}, {'id': '33480576df', 'display_name': 'thepublicdesigner@gmail.com', 'total_score': 0.9375, 'key_fields': {'email': 'thepublicdesigner@gmail.com', 'discord': "'@cryptoduke01"}}, {'id': 'c2a075592a', 'display_name': 'elyklordsgood@gmail.com', 'total_score': 0.8958333333333334, 'key_fields': {'email': 'elyklordsgood@gmail.com', 'discord': 'Lordsgood'}}, {'id': 'ace3940c24', 'display_name': 'azeezkamorudeen4@gmail.com', 'total_score': 0.8875, 'key_fields': {'email': 'azeezkamorudeen4@gmail.com', 'discord': "'@Prudent5949"}}, {'id': '8a8cf4b224', 'display_name': 'dev.evidence1777@gmail.com', 'total_score': 0.8583333333333334, 'key_fields': {'email': 'dev.evidence1777@gmail.com', 'discord': 'Emmzy4647'}}, {'id': 'be59000a6d', 'display_name': 'barhoumi.meriem1@gmail.com', 'total_score': 0.8166666666666667, 'key_fields': {'email': 'barhoumi.meriem1@gmail.com', 'discord': 'bmeriem'}}, {'id': '9b0aa67db7', 'display_name': 'vaikosenkaitlyn2@gmail.com', 'total_score': 0.8, 'key_fields': {'email': 'vaikosenkaitlyn2@gmail.com', 'discord': 'vaiko_22'}}, {'id': 'f661cac476', 'display_name': 'captaindefi0@gmail.com', 'total_score': 0.8, 'key_fields': {'email': 'captaindefi0@gmail.com', 'discord': 'Captain.defi'}}, {'id': '68316d08c2', 'display_name': 'arpitchauhan2468@gmail.com', 'total_score': 0.7975, 'key_fields': {'email': 'arpitchauhan2468@gmail.com', 'discord': 'arpit0002'}}, {'id': '701c488f92', 'display_name': 'junesandrea56@gmail.com', 'total_score': 0.7875, 'key_fields': {'email': 'junesandrea56@gmail.com', 'discord': 'andrea_ju'}}], 'active_filters_count': 0, 'mean_score': 0.4670222222222223, 'median_score': 0.4375, 'std_dev': 0.28496036096838506, 'below_0_15': 8, 'below_0_25': 13, 'suggested_removal': {'threshold': 0.15, 'count': 8, 'reasoning': 'Clear outliers with minimal engagement'}}
+DEBUG: Tool iteration 1, getting response after 1 tool results
+DEBUG: Calling API with 3 messages
+DEBUG: Response has 1 content blocks
+DEBUG: Block type: text
+DEBUG: No more tools to call, final text length: 1526
+DEBUG: Returning response with 1526 chars, 1 tools used
+[SESSION] Saved session: conv_0
+INFO:     127.0.0.1:34508 - "POST /api/v2/initialize HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [6423]

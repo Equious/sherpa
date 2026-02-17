@@ -1,0 +1,124 @@
+{
+  "name": "Ambassador Applications 2026",
+  "goal": "Select 50 high-quality ambassadors",
+  "target_count": 50,
+
+  "dataset": {
+    "path": "../data/ambassador-applications.csv",
+    "identifier_field": "Email",
+    "display_name_field": "Discord",
+    "unique_id_field": "unique_id"
+  },
+
+  "criteria": [
+    {
+      "id": "event_hosting",
+      "name": "In-Person Event Hosting",
+      "importance": "high",
+      "description": "Ability and willingness to organize live events",
+      "scoring": {
+        "interested": {
+          "field": "Are you interested in hosting or co-hosting in-person events?",
+          "weight": 0.3,
+          "condition": "value == 'Yes'"
+        },
+        "has_location": {
+          "field": "If yes, where (city/country) and what kind of event could you realistically host?",
+          "weight": 0.2,
+          "condition": "len(value) > 20 and has_capital_letters"
+        },
+        "has_specifics": {
+          "field": "If yes, where (city/country) and what kind of event could you realistically host?",
+          "weight": 0.5,
+          "keywords": ["workshop", "meetup", "hackathon", "session", "bootcamp"]
+        }
+      }
+    },
+    {
+      "id": "leadership",
+      "name": "Past Leadership Experience",
+      "importance": "critical",
+      "description": "Concrete examples of organizing technical/community initiatives",
+      "scoring": {
+        "has_example": {
+          "field": "Tell us about a time you led or organized a technical or community initiative. (Include your role, what went well, and what didn't.)",
+          "weight": 0.2,
+          "condition": "len(value) > 50"
+        },
+        "has_role": {
+          "weight": 0.2,
+          "keywords": ["led", "organized", "managed", "coordinated", "created"]
+        },
+        "has_outcomes": {
+          "weight": 0.3,
+          "keywords": ["successful", "achieved", "resulted", "increased", "grew", "attended"]
+        },
+        "has_reflection": {
+          "weight": 0.2,
+          "keywords": ["didn't", "learned", "challenge", "difficult", "improved"]
+        },
+        "has_proof": {
+          "fields": ["Link 1", "Link 2 (optional)", "Link 3 (optional)"],
+          "weight": 0.1,
+          "condition": "count_non_empty"
+        }
+      }
+    },
+    {
+      "id": "activities",
+      "name": "Planned Activities",
+      "importance": "high",
+      "description": "Concrete, specific plans for promoting Updraft",
+      "scoring": {
+        "has_multiple_types": {
+          "field": "What specific activities would you run this semester to promote Updraft or new Cyfrin products? (e.g. Events, partnerships, campus or community ideas)",
+          "weight": 0.4,
+          "keywords": {
+            "content": ["blog", "article", "thread", "video", "tutorial"],
+            "events": ["workshop", "meetup", "hackathon", "webinar"],
+            "partnerships": ["partner", "collaborate", "university", "campus"],
+            "social": ["twitter", "discord", "telegram", "social"]
+          }
+        },
+        "has_metrics": {
+          "field": "What specific activities would you run this semester to promote Updraft or new Cyfrin products? (e.g. Events, partnerships, campus or community ideas)",
+          "weight": 0.3,
+          "keywords": ["week", "month", "daily", "10", "20", "50", "100"]
+        },
+        "detailed_plan": {
+          "field": "What specific activities would you run this semester to promote Updraft or new Cyfrin products? (e.g. Events, partnerships, campus or community ideas)",
+          "weight": 0.3,
+          "condition": "len(value) > 300"
+        }
+      }
+    },
+    {
+      "id": "response_quality",
+      "name": "Response Quality",
+      "importance": "medium",
+      "description": "Depth and completeness of responses",
+      "scoring": {
+        "completeness": {
+          "weight": 0.3,
+          "condition": "count_filled_fields / total_fields"
+        },
+        "depth": {
+          "weight": 0.4,
+          "condition": "average_response_length > 150"
+        },
+        "specificity": {
+          "weight": 0.3,
+          "anti_keywords": ["i want to learn", "great opportunity", "passionate about web3"]
+        }
+      }
+    }
+  ],
+
+  "system_prompts": {
+    "role": "You are an intelligent filtering assistant helping select candidates from a dataset. Ask strategic questions that progressively narrow down the dataset while maintaining full transparency about impact.",
+
+    "strategy": "Use impact-based questioning. Always show how many candidates each answer would affect. Prioritize questions that maximize information gain while respecting user preferences.",
+
+    "explanation": "When explaining decisions, cite specific data points and scoring components. Make every decision defensible and transparent."
+  }
+}
